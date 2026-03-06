@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GZCLP" />
+  <title>GZCLP — Suivi d'entraînement</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>GZCLP</h1>
+      <p class="subtitle">Linear progression · 3–4 jours/semaine</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="workout">Entraînement</button>
+      <button type="button" class="tab" data-tab="settings">Paramètres</button>
+      <button type="button" class="tab" data-tab="program">Programme</button>
+    </nav>
+
+    <!-- SECTION ENTRAÎNEMENT -->
+    <section id="workout" class="panel active">
+      <div class="day-selector">
+        <label>Jour du programme</label>
+        <div class="day-buttons">
+          <button type="button" class="day-btn" data-day="1">Jour 1</button>
+          <button type="button" class="day-btn" data-day="2">Jour 2</button>
+          <button type="button" class="day-btn" data-day="3">Jour 3</button>
+          <button type="button" class="day-btn" data-day="4">Jour 4</button>
+        </div>
+      </div>
+
+      <div class="workout-summary" id="workoutSummary"></div>
+
+      <div class="exercises" id="exercisesList"></div>
+
+      <div class="workout-actions">
+        <button type="button" class="btn btn-primary" id="finishWorkout">Terminer la séance</button>
+      </div>
+    </section>
+
+    <!-- SECTION PARAMÈTRES -->
+    <section id="settings" class="panel">
+      <h2>Options générales</h2>
+      <div class="settings-grid">
+        <div class="setting">
+          <label>Unités</label>
+          <select id="settingUnits">
+            <option value="kg">Kg</option>
+            <option value="lb">Lbs</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>Jours par semaine</label>
+          <select id="settingDays">
+            <option value="3">3 jours</option>
+            <option value="4">4 jours</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>Microplaques</label>
+          <select id="settingMicroplates">
+            <option value="no">Non</option>
+            <option value="yes">Oui</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>Poids de la barre</label>
+          <select id="settingBarWeight">
+            <option value="20">20 kg / 45 lb</option>
+            <option value="15">15 kg / 35 lb</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label>Progression AMRAP (T1)</label>
+          <select id="settingAmrapScheme">
+            <option value="default">Défaut — même incrément à chaque séance</option>
+            <option value="modified">Modifié — selon les reps AMRAP</option>
+          </select>
+        </div>
+      </div>
+      <p class="settings-hint">Les poids et le programme se configurent dans l'onglet « Programme ».</p>
+    </section>
+
+    <!-- SECTION PROGRAMME (poids de départ, schémas, opt T2/T3, banque) -->
+    <section id="program" class="panel">
+      <h2>Configuration du programme</h2>
+      <p class="program-intro">Définis les poids de départ et les incréments. Tu peux ajouter 1 T2 et 3 T3 optionnels par jour via les menus déroulants (choisis dans la banque).</p>
+      <div class="program-table-wrap">
+        <table class="program-table" id="programTable">
+          <thead>
+            <tr>
+              <th>Jour</th>
+              <th>Mouvement</th>
+              <th>Niveau</th>
+              <th>Schéma reps</th>
+              <th>Poids départ</th>
+              <th>Incrément</th>
+            </tr>
+          </thead>
+          <tbody id="programTableBody"></tbody>
+        </table>
+      </div>
+      <div class="program-actions">
+        <button type="button" class="btn" id="resetProgram">Réinitialiser aux valeurs par défaut</button>
+      </div>
+
+      <h2 class="bank-title">Banque de mouvements</h2>
+      <p class="program-intro">Mouvements disponibles pour les slots T2 et T3 optionnels. Tu peux en ajouter.</p>
+      <div class="bank-grid">
+        <div class="bank-column">
+          <h3>T2</h3>
+          <ul id="bankListT2" class="bank-list"></ul>
+        </div>
+        <div class="bank-column">
+          <h3>T3</h3>
+          <ul id="bankListT3" class="bank-list"></ul>
+        </div>
+      </div>
+      <div class="add-movement">
+        <h3>Ajouter un mouvement</h3>
+        <div class="add-movement-row">
+          <select id="addMovementTier">
+            <option value="t2">T2</option>
+            <option value="t3">T3</option>
+          </select>
+          <input type="text" id="addMovementName" placeholder="Nom du mouvement" maxlength="80" />
+          <button type="button" class="btn btn-primary" id="addMovementBtn">Ajouter à la banque</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function() {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "GZCLP — Suivi d'entraînement",
+  "short_name": "GZCLP",
+  "description": "Suivi d'entraînement GZCLP · Progression linéaire 3–4 jours/semaine",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0f12",
+  "theme_color": "#0f0f12",
+  "lang": "fr"
+}

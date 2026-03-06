@@ -1,0 +1,556 @@
+/* GZCLP App Android - Mobile-first PWA */
+:root {
+  --bg: #0f0f12;
+  --surface: #1a1a1f;
+  --surface2: #24242b;
+  --text: #e8e8ec;
+  --text-muted: #8a8a94;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --t1: #dc2626;
+  --t2: #ea580c;
+  --t3: #16a34a;
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+  --safe-left: env(safe-area-inset-left, 0);
+  --safe-right: env(safe-area-inset-right, 0);
+  --touch-min: 44px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.5;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: calc(2rem + var(--safe-bottom));
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Tabs - touch-friendly */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface2);
+  padding: 0.25rem;
+  border-radius: var(--radius);
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--touch-min);
+  padding: 0.75rem 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Panels */
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* Day selector */
+.day-selector {
+  margin-bottom: 1.25rem;
+}
+
+.day-selector label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.day-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.day-btn {
+  flex: 1;
+  min-width: 80px;
+  min-height: var(--touch-min);
+  padding: 0.75rem;
+  border: 1px solid var(--surface2);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day-btn:hover {
+  background: var(--surface2);
+}
+
+.day-btn.active {
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+/* Workout summary */
+.workout-summary {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.workout-summary strong {
+  color: var(--text);
+}
+
+/* Exercise cards */
+.exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.exercise-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1rem;
+  border-left: 4px solid var(--text-muted);
+}
+
+.exercise-card.tier-1 { border-left-color: var(--t1); }
+.exercise-card.tier-2 { border-left-color: var(--t2); }
+.exercise-card.tier-3 { border-left-color: var(--t3); }
+
+.exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.exercise-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.exercise-tier {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.exercise-tier.t1 { background: rgba(220, 38, 38, 0.2); color: #fca5a5; }
+.exercise-tier.t2 { background: rgba(234, 88, 12, 0.2); color: #fdba74; }
+.exercise-tier.t3 { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+
+.exercise-target {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.sets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.set-row label {
+  min-width: 80px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.set-row input {
+  min-height: var(--touch-min);
+  width: 4.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.set-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.set-row .reps-done {
+  width: 4rem;
+}
+
+/* Retest notice */
+.retest-notice {
+  background: rgba(234, 179, 8, 0.15);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.retest-notice strong {
+  color: var(--warning);
+}
+
+/* Buttons */
+.btn {
+  min-height: var(--touch-min);
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.workout-actions {
+  margin-top: 1.5rem;
+}
+
+/* Settings */
+.settings-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.setting label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.setting select {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--surface2);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.setting select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.settings-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Program table - scroll horizontal on mobile */
+.program-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.program-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.program-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.program-table th,
+.program-table td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface2);
+}
+
+.program-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.program-table input {
+  width: 100%;
+  min-width: 3.5rem;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.45rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.program-table input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.program-table select {
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.45rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.program-actions {
+  margin-top: 1rem;
+}
+
+/* Banque de mouvements */
+.bank-title {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bank-column h3 {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.bank-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bank-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--surface2);
+}
+
+.bank-list li:last-child {
+  border-bottom: none;
+}
+
+.add-movement {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.add-movement h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+}
+
+.add-movement-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.add-movement-row select {
+  min-height: var(--touch-min);
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.add-movement-row input[type="text"] {
+  flex: 1;
+  min-width: 140px;
+  min-height: var(--touch-min);
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.opt-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.opt-cell .opt-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.opt-cell select {
+  min-width: 140px;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.45rem;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .bank-grid {
+    grid-template-columns: 1fr;
+  }
+  .add-movement-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .program-table th:nth-child(n+4),
+  .program-table td:nth-child(n+4) {
+    font-size: 0.8rem;
+  }
+  .set-row label {
+    min-width: 60px;
+  }
+}
+
+/* Toast - above safe area on Android */
+.toast {
+  position: fixed;
+  bottom: calc(1.5rem + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--surface2);
+  color: var(--text);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: transform 0.25s, opacity 0.25s;
+  z-index: 100;
+  max-width: calc(100vw - 2rem);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
